@@ -1,0 +1,33 @@
+
+{
+	"validLogins": [
+		{
+			"id": "jacksparow",
+			"firstname": "Jack Sparow",
+			"username": "jacksparow",
+			"password": "Test1234$",
+			"description": "Valid login (fixed extra whitespace in password)"
+		}
+	],
+	"invalidLogins": [
+		{
+			"id": "wrongPassword",
+			"username": "jacksparow",
+			"password": "WrongPass1",
+			"description": "Valid username with incorrect password"
+		},
+		{
+			"id": "emptyPassword",
+			"username": "jacksparow",
+			"password": "",
+			"description": "Valid username with empty password"
+		},
+		{
+			"id": "emptyUsername",
+			"username": "",
+			"password": "Test1234$",
+			"description": "Empty username with valid-looking password"
+		}
+		
+	]
+}

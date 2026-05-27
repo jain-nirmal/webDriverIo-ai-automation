@@ -1,4 +1,5 @@
-const page = require('./Base.Page');
+
+const BasePage = require('./Base.Page');
 const AISelector = require('../utils/AISelector');
 
 class LoginPage extends BasePage {
@@ -21,9 +22,17 @@ class LoginPage extends BasePage {
             '#login', 'button[type="submit"]']) }
 
     async login(username, password) {
-        await this.usernameInput.setValue(username);
-        await this.passwordInput.setValue(password);
-        await this.loginButton.click();
+        const usernameInput = await this.usernameInput;
+        const passwordInput = await this.passwordInput;
+        const loginButton = await this.loginButton;
+
+        const user = (username || '').trim();
+        const pass = (password || '').trim();
+
+        await usernameInput.setValue(user);
+        await passwordInput.setValue(pass);
+
+        await loginButton.click();
     }
 
     async open() {
@@ -32,3 +41,5 @@ class LoginPage extends BasePage {
 
 
 }
+ 
+module.exports = new LoginPage();
